@@ -28,3 +28,19 @@ cannot restart countdown, metro power prerequisites, late join, shared
 restart, host disconnect and invalid code behavior.
 PASS: both JavaScript modules parse; server reconstructs exact patched
 HTML and matching gzip response from original committed parts.
+
+HORIZON RIFT / RAINWOOD (rainwood-portal-v1)
+PASS: both JavaScript modules parse; old rocket systems removed.
+PASS: previous six-lift, five-fuse, shared metro and hay arrival tests.
+PASS: simulated actual bicycle movement crosses the exact 20-mile
+radius after 4.315 km and 53.2s at boost speed; no premature capture.
+PASS: cinematic ascent, fade, forest preloading, bike consumption,
+terrain and tree collision, movement, health pack, common world ID,
+bounded forest chunks after long-distance traversal, and cross-trip
+avatar visibility (actual game code with Three.js geometry and mocked
+renderer).
+PASS: 12 independent real WebSocket clients, standard lobby regression,
+and shared Rainwood pose replication between distinct train journeys.
+PASS: server reconstructs the exact new HTML, matching decompressed gzip.
+LIMITATION: no full GPU-rendered graphical playthrough or measured
+browser FPS was possible in the test environment.

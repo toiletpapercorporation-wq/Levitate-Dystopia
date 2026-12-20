@@ -64,3 +64,19 @@ The original compressed release remains intact. On startup game_update.py
 applies the versioned patch to the validated original HTML, then generates
 the updated HTML and gzip response. Reverting this commit restores the
 previous release.
+
+HORIZON RIFT / RAINWOOD UPDATE
+The rocket, its airlock and space flight are removed. A swirling portal
+stands 36.5 km from the hayfield arrival point. The existing meter scale
+is retained: the capture radius is precisely 20 miles (32,186.88 m).
+The player can follow the distance and direction display. The bike can
+reach the capture boundary in about 53 seconds at maximum speed. A
+continuous 11.5-second pull, ascent and fade leads into Rainwood. Wheat
+bends in the portal's direction and animated chaff spirals into the
+portal. Bikes are consumed during the passage; forest exploration is on
+foot. Rainwood features a deterministic winding trail, wet ground,
+procedural 3D conifers, collision, heavy rain, fog and thunder. Nearby
+sections are generated on demand and distant geometry is disposed.
+All arriving players share the same forest regardless of train journey;
+their inventory and avatar are preserved. Rain and chaff are local visual
+effects, not synchronized rigid-body simulations. No new dependencies.

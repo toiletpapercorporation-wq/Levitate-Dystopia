@@ -1,6 +1,7 @@
 """Reproducible, reversible update to the existing compressed Endless Halls release."""
 import base64, hashlib, re, sys
 from pathlib import Path
+from portal_update import city_portal, parent_portal
 
 BASE_SHA='5169ac8f7a67052870639d149f00e7dde75b8574b07490a4216f60f2733a79d4'
 
@@ -119,8 +120,8 @@ def apply_update(base_path, output_path):
     if hashlib.sha256(raw).hexdigest()!=BASE_SHA: raise ValueError('Unexpected base game; refusing to apply update')
     m=re.search(rb"const replacementCityHTML='([^']+)'",raw)
     if not m: raise ValueError('Embedded city not found')
-    city=city_update(base64.b64decode(memoryview(raw)[m.start(1):m.end(1)]))
-    prefix=parent_update(raw[:m.start(1)]+b"__CITY_PAYLOAD__"+raw[m.end(1):])
+    city=city_portal(city_update(base64.b64decode(memoryview(raw)[m.start(1):m.end(1)])))
+    prefix=parent_portal(parent_update(raw[:m.start(1)]+b"__CITY_PAYLOAD__"+raw[m.end(1):]))
     head,tail=prefix.split(b"__CITY_PAYLOAD__")
     with Path(output_path).open('wb') as out:
         out.write(head);out.write(base64.b64encode(city));out.write(tail)
