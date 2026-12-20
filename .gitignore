@@ -3,3 +3,6 @@ index.html.gz
 index.html.tmp
 __pycache__/
 .venv/
+
+index.html.version
+index.*.tmp

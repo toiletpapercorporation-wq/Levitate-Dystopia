@@ -48,3 +48,19 @@ City/metro shared avatar, fuse and transit state use the established game
 systems. Independent local environmental effects are not authoritative.
 The separate HTML can be used for solo or direct PeerJS co-op, but the
 server package is recommended for actual internet multiplayer.
+
+CITY / METRO BALANCE UPDATE
+Multiplayer Endless Halls: one shared monster-spawn attempt every 14–30
+seconds, capped at three active monsters; solo spawn behavior is unchanged.
+City: five shared fuses unlock all dedicated metro elevators. Only about
+one fifth of eligible copper ladder/platform assemblies are generated,
+while the lift-side ground fuse caches and lift placement are retained.
+Metro access: every city metro elevator connects to the Civic Exchange
+boarding platform, with the Line A train aligned next to the lift.
+The train waits open until boarding begins; the host synchronizes the
+28-second departure timer. An elevator arriving during a departure waits
+in the shaft for the returning train before opening. Line D remains unchanged.
+The original compressed release remains intact. On startup game_update.py
+applies the versioned patch to the validated original HTML, then generates
+the updated HTML and gzip response. Reverting this commit restores the
+previous release.

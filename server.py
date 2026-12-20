@@ -1,5 +1,6 @@
 """Endless Halls room relay. Run: python server.py; no database required."""
-import asyncio, gzip, json, os, re, secrets, shutil
+import asyncio, gzip, hashlib, json, os, re, secrets, shutil
+from game_update import apply_update
 from pathlib import Path
 from aiohttp import web, WSMsgType
 ROOT = Path(__file__).resolve().parent
@@ -78,24 +79,39 @@ async def socket(request):
 async def index(request):
     return web.FileResponse(ROOT/'index.html',headers={'Cache-Control':'no-cache'})
 async def health(request):
-    return web.json_response({'endlessHallsRelay':2,'capacity':CAP})
+    return web.json_response({'endlessHallsRelay':2,'capacity':CAP,'gameVersion':'city-5-fuse'})
 app=web.Application(client_max_size=1024**2)
 app.add_routes([web.get('/',index),web.get('/index.html',index),web.get('/api/health',health),web.get('/room-socket',socket)])
 app.router.add_static('/assets', ROOT/'assets')
 def prepare_game():
-    # The large embedded game is split into small gzip parts for GitHub web uploads.
-    # Reassemble only once; the compressed sibling is also used for HTTP delivery.
-    game = ROOT/'index.html'
-    if game.exists(): return
-    parts = sorted(ROOT.glob('game.html.gz.part*'))
-    if not parts: raise RuntimeError('Game files missing: extract the entire package.')
+    # Preserve the original compressed release and apply the versioned gameplay patch.
+    # Build both HTTP representations atomically before the server accepts requests.
+    game=ROOT/'index.html'
     compressed=ROOT/'index.html.gz'
-    with compressed.open('wb') as out:
-        for p in parts:
-            with p.open('rb') as src: shutil.copyfileobj(src,out)
-    temporary=ROOT/'index.html.tmp'
-    with gzip.open(compressed,'rb') as src,temporary.open('wb') as out: shutil.copyfileobj(src,out)
-    temporary.replace(game)
+    version=ROOT/'index.html.version'
+    if game.exists() and compressed.exists() and version.exists() and version.read_text()=='city-5-fuse':
+        return
+    parts=sorted(ROOT.glob('game.html.gz.part*'))
+    if not parts: raise RuntimeError('Original game files missing.')
+    base_gz=ROOT/'index.base.gz.tmp'
+    base=ROOT/'index.base.tmp'
+    patched=ROOT/'index.updated.tmp'
+    patched_gz=ROOT/'index.updated.gz.tmp'
+    try:
+        with base_gz.open('wb') as out:
+            for p in parts:
+                with p.open('rb') as src: shutil.copyfileobj(src,out)
+        with gzip.open(base_gz,'rb') as src,base.open('wb') as out: shutil.copyfileobj(src,out)
+        base_gz.unlink()
+        apply_update(base,patched)
+        base.unlink()
+        with patched.open('rb') as src, gzip.open(patched_gz,'wb',compresslevel=5) as out:
+            shutil.copyfileobj(src,out)
+        patched.replace(game)
+        patched_gz.replace(compressed)
+        version.write_text('city-5-fuse')
+    finally:
+        for path in (base_gz,base,patched,patched_gz): path.unlink(missing_ok=True)
 
 if __name__=='__main__':
     prepare_game()

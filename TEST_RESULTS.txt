@@ -1,18 +1,30 @@
-NETWORK TEST RESULTS
-Independent JavaScript VM clients used production room, movement, artifact and metro logic with real WebSockets to the room server; rendering and input UI were not used in these tests.
+CITY / METRO BALANCE UPDATE TESTS
+Production gameplay logic executed with Node and real Three.js geometry,
+a mocked renderer/input environment, and a controlled clock. Multiplayer
+logic exercised with 12 separate VM clients and real local WebSocket
+connections to the exact updated server. Full graphical browser
+playtesting was not performed.
 
-PASS: 12 independent WebSocket clients connected; everyone sees all 12 names
-PASS: 13th connection rejected cleanly
-PASS: all 12 start one shared Escape round with distinct, collision-checked spawn positions and identical objective
-PASS: actual game movement function replicated to all 11 peers
-PASS: one artifact pickup replicated across all 12
-PASS: dead guest removed from living party; host continues
-PASS: elevator waits for living players and releases when all are inside
-PASS: 20 unique fuses and global metro elevator unlock synchronize to all players
-PASS: metro actions and power prerequisites synchronize
-PASS: disconnect and late-join lobby behavior
-PASS: shared restart includes late guest; Endless Mode also synchronizes
-PASS: host disconnect puts remaining clients back in lobby
-PASS: invalid room yields clear error and restores controls
-
-Parent and embedded city JavaScript syntax checked. Full graphics/browser playtesting and public cross-network connection were not available in this workspace.
+PASS: multiplayer at most 3 active monsters; one attempted spawn every
+14–30 seconds rather than per player; solo 3–15-second cadence preserved.
+PASS: deterministic copper ladder/platform placement: 19.21% across 6050
+sampled slots; six complete access assemblies of 24 eligible initial
+bays. All retained assemblies have deck, climb and pickup metadata.
+PASS: six actual ground fuse caches in initial streamed city; four
+fuses cannot unlock metro; five unique pickups are collectable; deposit
+unlocks all city metro elevators, including panels.
+PASS: all six initial city elevators descend to and return from Civic
+Exchange; Line A train geometry is already visible, doors are open and
+one carriage door is aligned with the arrival lift.
+PASS: if the train is leaving, elevator waits sealed for it to dock.
+PASS: collision-checked walking path from the underground lift through
+the open train door; boarding starts countdown; train doors close;
+unique synchronized departure ID; arrival in hayfield.
+PASS: 12 independent WebSocket clients connect and see all names, 13th
+rejected; common starts, movements, artifacts, independent death, hall
+elevator party readiness, five-fuse gate and global lift unlocking,
+guest-initiated synchronized departure timestamp, duplicate boarding
+cannot restart countdown, metro power prerequisites, late join, shared
+restart, host disconnect and invalid code behavior.
+PASS: both JavaScript modules parse; server reconstructs exact patched
+HTML and matching gzip response from original committed parts.
