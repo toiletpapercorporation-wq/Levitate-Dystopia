@@ -44,3 +44,21 @@ and shared Rainwood pose replication between distinct train journeys.
 PASS: server reconstructs the exact new HTML, matching decompressed gzip.
 LIMITATION: no full GPU-rendered graphical playthrough or measured
 browser FPS was possible in the test environment.
+
+ASCENT-RAINWOOD V2
+PASS: exact user-supplied GLB decoded with original embedded textures,
+46k-triangle geometry, two named sliding leaves and animation. Doors move
+apart by 1.9 m. Both modules parse; the city uses the same model.
+PASS: prior city fuses/lift/metro gameplay, new 25s arrival transition,
+bicycle travel of 10 miles in 196.55 seconds, airlock and ramp walking,
+automatic lift to upper deck, launch, atmospheric ascent, space scene,
+black hole, blackout/whiteout, dark planet, landing in the same vehicle,
+physical descent in the crew lift, airlock egress and forest traversal,
+tree collisions, medkit and shared avatar visibility.
+PASS: 12 independent WebSocket game clients and all prior session tests;
+one missing living party member prevents launch, all present triggers a
+single shared timestamp. A live camera JPEG packet is delivered to the
+dead client, not living bystanders. City death paths notify the parent.
+Separate GLB loader testing uses real Three.js; environment smoke uses a
+mock WebGL renderer, so GPU appearance, frame rate and visual continuity
+still require a browser playthrough. No full physics crash simulation.

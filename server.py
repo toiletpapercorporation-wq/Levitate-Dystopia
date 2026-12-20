@@ -79,7 +79,7 @@ async def socket(request):
 async def index(request):
     return web.FileResponse(ROOT/'index.html',headers={'Cache-Control':'no-cache'})
 async def health(request):
-    return web.json_response({'endlessHallsRelay':2,'capacity':CAP,'gameVersion':'rainwood-portal-v1'})
+    return web.json_response({'endlessHallsRelay':2,'capacity':CAP,'gameVersion':'ascent-rainwood-v2'})
 app=web.Application(client_max_size=1024**2)
 app.add_routes([web.get('/',index),web.get('/index.html',index),web.get('/api/health',health),web.get('/room-socket',socket)])
 app.router.add_static('/assets', ROOT/'assets')
@@ -89,7 +89,7 @@ def prepare_game():
     game=ROOT/'index.html'
     compressed=ROOT/'index.html.gz'
     version=ROOT/'index.html.version'
-    if game.exists() and compressed.exists() and version.exists() and version.read_text()=='rainwood-portal-v1':
+    if game.exists() and compressed.exists() and version.exists() and version.read_text()=='ascent-rainwood-v2':
         return
     parts=sorted(ROOT.glob('game.html.gz.part*'))
     if not parts: raise RuntimeError('Original game files missing.')
@@ -109,7 +109,7 @@ def prepare_game():
             shutil.copyfileobj(src,out)
         patched.replace(game)
         patched_gz.replace(compressed)
-        version.write_text('rainwood-portal-v1')
+        version.write_text('ascent-rainwood-v2')
     finally:
         for path in (base_gz,base,patched,patched_gz): path.unlink(missing_ok=True)
 

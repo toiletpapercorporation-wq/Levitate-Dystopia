@@ -80,3 +80,27 @@ sections are generated on demand and distant geometry is disposed.
 All arriving players share the same forest regardless of train journey;
 their inventory and avatar are preserved. Rain and chaff are local visual
 effects, not synchronized rigid-body simulations. No new dependencies.
+
+ASCENT / RAINWOOD MISSION (supersedes the surface vortex)
+The original supplied Sector_07_Elevator GLB is served at assets/sector07.glb
+and its actual animated doors and PBR meshes are used in the halls raycast
+renderer and the corresponding city cabin. The existing narrow hall
+collision volume remains; the asset is scaled to fit.
+The ASCENT-09 launch complex is exactly 16,093.44 meters (10 miles) from
+the metro arrival origin. The direction/distance HUD and far-away proxy
+beacon provide guidance; the complete 3D launch structure is rendered
+nearby. Shift-boost travel takes approximately 197 seconds. The party
+host starts one synchronized launch only when every living player is in
+the same rocket control room; the crew may walk within the control room.
+The 65-second sequence includes launch, atmosphere, space, a procedural
+lensed accretion disk, blackout, whiteout, dark blue planet approach
+and an emergency landing. The original vehicle remains walkable at the
+landing site. The crew lift and airlock open a route into the dark,
+rainy procedural forest; all survivors share Rainwood. A rendered
+fade represents the impact rather than a full rigid-body crash simulation.
+The metro transition now decelerates over a longer exterior-only fade.
+Multiplayer CRT surveillance uses actual rendered canvas JPEG frames
+(384px wide, up to ~3.3 frames/second) on demand when a party member
+has died. The room host relays frames only to deceased players; the
+overlay matches the cinematic fades. Game HUD/DOM overlays are not
+fully included, and video is compressed rather than pixel-identical.
