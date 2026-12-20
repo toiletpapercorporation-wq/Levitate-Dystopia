@@ -1,0 +1,50 @@
+ENDLESS HALLS — ONLINE MULTIPLAYER RELEASE
+
+Use the SERVER version for online co-op. Its gameplay packets go through a real
+WebSocket room server, so players do not have to form direct peer-to-peer data
+connections. One player hosts a game; the server routes the room's data.
+A maximum of 12 players can join a room. The host remains the game authority.
+
+QUICK ONLINE LAUNCH (Render, no Netlify)
+1. Extract every file in this ZIP.
+2. Create a GitHub repository and upload all extracted files/folders,
+   including assets/, the game.html.gz.part files, requirements.txt, server.py
+   and render.yaml. Do not upload an extra enclosing folder. Each game part is
+   smaller than 20 MB so GitHub web uploads can be used.
+3. At https://dashboard.render.com choose New > Web Service and connect the
+   repository. Select Python and the Free instance type.
+4. Build command: pip install -r requirements.txt
+   Start command: python server.py
+   Health check path: /api/health
+5. Deploy; share the single https://...onrender.com URL with everyone.
+   Wait for the deployed service to finish starting before hosting a room.
+
+HOW TO PLAY
+Choose an avatar and enter a name. One player clicks Host new room, then
+shares the displayed room code. Everyone else opens the SAME URL, enters
+the code and clicks Join. Wait until the lobby shows everyone. The host
+clicks Escape Mode (or Endless Mode); all admitted players start together.
+Players joining during an ongoing run wait for the next round.
+
+LOCAL TESTING
+Install Python 3.10 or newer, open a Terminal in the extracted directory:
+  python3 -m pip install -r requirements.txt
+  python3 server.py
+Open http://localhost:8080 in separate browser windows. On a shared Wi-Fi
+network, use the host computer's local IP address and port 8080 on each
+device, if permitted by its firewall. Public internet play requires
+deployment or a reachable server.
+
+REQUIREMENTS AND LIMITATIONS
+The server rebuilds index.html automatically from the included compressed
+parts. The assets folder contains local Three.js 0.160 modules, so the
+city does not depend on fetching those libraries from a CDN.
+Gameplay rooms are held in memory and end if the host or server disconnects.
+Free hosting plans have bandwidth/compute limits and may sleep or restart;
+public uptime is not guaranteed. Voice chat still uses PeerJS/WebRTC and
+requires microphone permission and a compatible network; it is separate
+from the WebSocket gameplay transport (some networks require a TURN relay).
+City/metro shared avatar, fuse and transit state use the established game
+systems. Independent local environmental effects are not authoritative.
+The separate HTML can be used for solo or direct PeerJS co-op, but the
+server package is recommended for actual internet multiplayer.
