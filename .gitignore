@@ -1,0 +1,5 @@
+index.html
+index.html.gz
+index.html.tmp
+__pycache__/
+.venv/
